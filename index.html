@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С первым днём зимы, Аружка 💗</title>
+  <style>
+    :root {
+      --bg-top: #12182b;
+      --bg-bottom: #2b3556;
+      --card-bg: rgba(255, 248, 250, 0.1);
+      --card-border: rgba(255, 214, 224, 0.24);
+      --text-main: #fff8fa;
+      --text-muted: #e6d9e5;
+      --accent: #ff9ebb;
+      --accent-gold: #ffd59e;
+      --accent-soft: rgba(255, 158, 187, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 82px 20px 28px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .bulb-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: swing 3.2s ease-in-out infinite;
+    }
+
+    .bulb-wrap:nth-child(even) {
+      animation-delay: -1.6s;
+    }
+
+    .wire {
+      width: 2px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--bulb-color, #ffd59e);
+      box-shadow: 0 0 12px var(--bulb-color, #ffd59e), 0 0 22px var(--bulb-color, #ffd59e);
+      animation: blink 1.8s infinite alternate;
+    }
+
+    .bulb-wrap:nth-child(2n) .bulb {
+      animation-delay: 0.45s;
+    }
+
+    .bulb-wrap:nth-child(3n) .bulb {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes blink {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes swing {
+      0%, 100% {
+        transform: rotate(-3deg);
+      }
+      50% {
+        transform: rotate(3deg);
+      }
+    }
+
+    /* Падающие снежинки */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) translateX(24px);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 550px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4.2vw, 2.15rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .main-wish {
+      background: linear-gradient(135deg, rgba(255, 158, 187, 0.16), rgba(255, 213, 158, 0.12));
+      border: 1px solid rgba(255, 192, 211, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .vibe-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .vibe-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .vibe-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .note-box {
+      background: rgba(18, 24, 43, 0.58);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 22px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #231726;
+      flex: 1 1 100%;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      flex: 1 1 140px;
+    }
+  </style>
+</head>
+<body>
+  <div class="garland" id="garland"></div>
+  <div class="snow" id="snow"></div>
+
+  <main class="card">
+    <div class="badge">1 декабря • Начало нашей зимы</div>
+    <h1>С первым днем зимы Аружка 💗🫂</h1>
+
+    <div class="main-wish">
+      Хочу этот новый год встретить снова с тобой — ты мой самый лучший подарочек 💕
+    </div>
+
+    <div class="vibe-grid">
+      <div class="vibe-item">
+        <strong>Доброе утро ☀️</strong>
+        <span>Пусть это зимнее утро начнётся с улыбки и самого тёплого настроения.</span>
+      </div>
+      <div class="vibe-item">
+        <strong>Уют зимы ✨</strong>
+        <span>Больше тёплых встреч, смеха, вкусного кофе и наших общих моментов.</span>
+      </div>
+      <div class="vibe-item">
+        <strong>До Нового года 🎄</strong>
+        <span id="daysLeft">Считаем дни до праздника...</span>
+      </div>
+    </div>
+
+    <div class="note-box" id="noteBox">
+      Нажми на кнопку ниже — там маленькое тёплое пожелание на утро 💌
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="nextNoteBtn">Открыть пожелание на утро 💗</button>
+      <button class="btn-secondary" id="toggleMusicBtn">Музыка: выкл 🎵</button>
+      <button class="btn-secondary" id="toggleSnowBtn">Снег и огни: вкл ❄️</button>
+    </div>
+  </main>
+
+  <script>
+    const notes = [
+      "С добрым зимним утром, Аружка! Пусть сегодня всё складывается легко и красиво 💗",
+      "Даже если за окном холодно, рядом с тобой любая зима становится самой тёплой 🫂",
+      "Пусть этот декабрь принесёт тебе много поводов улыбаться каждый день ✨",
+      "Напоминание на утро: ты делаешь мои дни намного счастливее просто тем, что ты есть 💕",
+      "Впереди целый месяц предновогодней сказки — и я рад проживать её вместе с тобой 🎄"
+    ];
+
+    const noteBox = document.getElementById("noteBox");
+    const nextNoteBtn = document.getElementById("nextNoteBtn");
+    const toggleSnowBtn = document.getElementById("toggleSnowBtn");
+    const toggleMusicBtn = document.getElementById("toggleMusicBtn");
+    const snowContainer = document.getElementById("snow");
+    const garlandContainer = document.getElementById("garland");
+    const daysLeftEl = document.getElementById("daysLeft");
+
+    // Заметки
+    let lastIndex = -1;
+    nextNoteBtn.addEventListener("click", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * notes.length);
+      } while (idx === lastIndex && notes.length > 1);
+      lastIndex = idx;
+      noteBox.textContent = notes[idx];
+    });
+
+    // Счётчик дней до 31 декабря
+    const now = new Date();
+    const targetYear = now.getMonth() === 11 && now.getDate() > 31 ? now.getFullYear() + 1 : now.getFullYear();
+    const newYearEve = new Date(targetYear, 11, 31);
+    const diffDays = Math.max(0, Math.ceil((newYearEve - now) / (1000 * 60 * 60 * 24)));
+    daysLeftEl.textContent = `Осталось ${diffDays} дн. до нашей новогодней ночи.`;
+
+    // Гирлянда с разными огоньками
+    const bulbColors = ["#ff6b8b", "#ffd166", "#72efdd", "#c77dff", "#ff9f1c"];
+    const bulbCount = 14;
+    for (let i = 0; i < bulbCount; i++) {
+      const wrap = document.createElement("div");
+      wrap.className = "bulb-wrap";
+
+      const wire = document.createElement("div");
+      wire.className = "wire";
+      wire.style.height = `${8 + (i % 3) * 5}px`;
+
+      const bulb = document.createElement("div");
+      bulb.className = "bulb";
+      const color = bulbColors[i % bulbColors.length];
+      bulb.style.setProperty("--bulb-color", color);
+
+      wrap.appendChild(wire);
+      wrap.appendChild(bulb);
+      garlandContainer.appendChild(wrap);
+    }
+
+    // Падающие снежинки
+    for (let i = 0; i < 32; i++) {
+      const flake = document.createElement("div");
+      flake.className = "flake";
+      const size = 3 + Math.random() * 5;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 6}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    let decorEnabled = true;
+    toggleSnowBtn.addEventListener("click", () => {
+      decorEnabled = !decorEnabled;
+      snowContainer.style.display = decorEnabled ? "block" : "none";
+      garlandContainer.style.display = decorEnabled ? "flex" : "none";
+      toggleSnowBtn.textContent = decorEnabled ? "Снег и огни: вкл ❄️" : "Снег и огни: выкл ❄️";
+    });
+
+    // Нежная зимняя мелодия на Web Audio API
+    let audioCtx = null;
+    let musicInterval = null;
+    let musicPlaying = false;
+
+    // Мягкий зимний перебор (ноты в Гц)
+    const melody = [
+      523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+      587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
+      493.88, 587.33, 783.99, 587.33, // B4 D5 G5 D5
+      523.25, 659.25, 783.99, 1046.50 // C5 E5 G5 C6
+    ];
+    let step = 0;
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      const nowTime = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.0001, nowTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, nowTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, nowTime + 0.95);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(nowTime);
+      osc.stop(nowTime + 1.0);
+    }
+
+    toggleMusicBtn.addEventListener("click", async () => {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+
+      if (!musicPlaying) {
+        musicPlaying = true;
+        toggleMusicBtn.textContent = "Музыка: вкл 🎵";
+        playSoftNote(melody[step % melody.length]);
+        step++;
+
+        musicInterval = setInterval(() => {
+          playSoftNote(melody[step % melody.length]);
+          step++;
+        }, 520);
+      } else {
+        musicPlaying = false;
+        toggleMusicBtn.textContent = "Музыка: выкл 🎵";
+        clearInterval(musicInterval);
+      }
+    });
+  </script>
+</body>
+</html>
